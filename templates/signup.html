@@ -1,0 +1,562 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .signup-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 300px);
+        padding: 40px 20px;
+    }
+
+    .signup-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 1000px;
+        width: 100%;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .signup-image-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .signup-image-section::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        top: -100px;
+        right: -100px;
+    }
+
+    .signup-image-section::after {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        bottom: -50px;
+        left: -50px;
+    }
+
+    .signup-illustration {
+        font-size: 120px;
+        margin-bottom: 30px;
+        z-index: 1;
+    }
+
+    .welcome-text h3 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+        z-index: 1;
+        position: relative;
+    }
+
+    .welcome-text p {
+        font-size: 1rem;
+        opacity: 0.95;
+        line-height: 1.6;
+        z-index: 1;
+        position: relative;
+    }
+
+    .features-list {
+        margin-top: 30px;
+        z-index: 1;
+        position: relative;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+    }
+
+    .feature-icon {
+        width: 30px;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .signup-form-section {
+        background: #f8f9fa;
+        padding: 60px 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .signup-header {
+        margin-bottom: 35px;
+    }
+
+    .signup-header h2 {
+        font-size: 2rem;
+        color: #2d3748;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .signup-header p {
+        color: #718096;
+        font-size: 0.95rem;
+    }
+
+    .signup-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-label {
+        color: #4a5568;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-left: 5px;
+    }
+
+    .form-input {
+        padding: 15px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        background: white;
+        transition: all 0.3s ease;
+        color: #2d3748;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-input::placeholder {
+        color: #a0aec0;
+    }
+
+    .password-strength {
+        display: flex;
+        gap: 5px;
+        height: 4px;
+        margin-top: 5px;
+    }
+
+    .strength-bar {
+        flex: 1;
+        background: #e2e8f0;
+        border-radius: 2px;
+        transition: background 0.3s ease;
+    }
+
+    .strength-bar.active {
+        background: #667eea;
+    }
+
+    .strength-bar.weak {
+        background: #fc8181;
+    }
+
+    .strength-bar.medium {
+        background: #f6ad55;
+    }
+
+    .strength-bar.strong {
+        background: #68d391;
+    }
+
+    .signup-btn {
+        padding: 16px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .signup-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .signup-btn:active {
+        transform: translateY(0);
+    }
+
+    .error-message {
+        background: #fff5f5;
+        color: #c53030;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        border-left: 4px solid #fc8181;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .error-icon {
+        font-size: 1.2rem;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+        color: #a0aec0;
+        font-size: 0.85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+
+    .divider::before {
+        margin-right: 15px;
+    }
+
+    .divider::after {
+        margin-left: 15px;
+    }
+
+    .terms-checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #4a5568;
+    }
+
+    .terms-checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .terms-checkbox a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .terms-checkbox a:hover {
+        color: #764ba2;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 25px;
+        color: #718096;
+        font-size: 0.95rem;
+    }
+
+    .login-link a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .login-link a:hover {
+        color: #764ba2;
+    }
+
+    .social-signup {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .social-btn {
+        padding: 12px;
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        color: #4a5568;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .social-btn:hover {
+        border-color: #667eea;
+        background: #f8f9fa;
+    }
+
+    @media (max-width: 968px) {
+        .signup-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .signup-image-section {
+            padding: 40px 30px;
+        }
+
+        .signup-illustration {
+            font-size: 80px;
+        }
+
+        .welcome-text h3 {
+            font-size: 1.5rem;
+        }
+
+        .signup-form-section {
+            padding: 40px 30px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .signup-form-section {
+            padding: 30px 20px;
+        }
+
+        .social-signup {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="signup-container">
+    <div class="signup-wrapper">
+        <!-- Left Side - Image/Illustration Section -->
+        <div class="signup-image-section">
+            <div class="signup-illustration">🎉</div>
+            <div class="welcome-text">
+                <h3>Join ShopSphere!</h3>
+                <p>Create your account and start enjoying amazing shopping experiences with exclusive deals and offers.</p>
+            </div>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Exclusive member discounts</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Fast & free shipping</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Easy returns & refunds</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>24/7 customer support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Signup Form Section -->
+        <div class="signup-form-section">
+            <div class="signup-header">
+                <h2>Create Account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+
+            {% if error %}
+            <div class="error-message">
+                <span class="error-icon">⚠️</span>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <form method="POST" class="signup-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username"
+                        name="username" 
+                        class="form-input"
+                        placeholder="Choose a username" 
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email"
+                        name="email" 
+                        class="form-input"
+                        placeholder="your.email@example.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password"
+                        name="password" 
+                        class="form-input"
+                        placeholder="Create a strong password" 
+                        required
+                        autocomplete="new-password"
+                    >
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password2">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="password2"
+                        name="password2" 
+                        class="form-input"
+                        placeholder="Re-enter your password" 
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="signup-btn">Create Account</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="social-signup">
+                <button class="social-btn">
+                    <span>📘</span> Facebook
+                </button>
+                <button class="social-btn">
+                    <span>🔍</span> Google
+                </button>
+            </div>
+
+            <div class="login-link">
+                Already have an account? <a href="{% url 'login' %}">Login here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Password strength indicator
+const passwordInput = document.getElementById('password');
+const strengthBars = document.querySelectorAll('.strength-bar');
+
+passwordInput.addEventListener('input', function() {
+    const password = this.value;
+    let strength = 0;
+    
+    // Calculate password strength
+    if (password.length >= 8) strength++;
+    if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+    if (password.match(/[0-9]/)) strength++;
+    if (password.match(/[^a-zA-Z0-9]/)) strength++;
+    
+    // Update strength bars
+    strengthBars.forEach((bar, index) => {
+        bar.classList.remove('active', 'weak', 'medium', 'strong');
+        if (index < strength) {
+            bar.classList.add('active');
+            if (strength === 1) bar.classList.add('weak');
+            else if (strength === 2 || strength === 3) bar.classList.add('medium');
+            else if (strength === 4) bar.classList.add('strong');
+        }
+    });
+});
+
+// Password confirmation validation
+const password2Input = document.getElementById('password2');
+const form = document.querySelector('.signup-form');
+
+form.addEventListener('submit', function(e) {
+    if (passwordInput.value !== password2Input.value) {
+        e.preventDefault();
+        
+        // Show error if passwords don't match
+        const existingError = document.querySelector('.error-message');
+        if (!existingError) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.innerHTML = '<span class="error-icon">⚠️</span><span>Passwords do not match!</span>';
+            form.insertBefore(errorDiv, form.firstChild);
+        }
+        
+        password2Input.focus();
+    }
+});
+</script>
+
+{% endblock %}

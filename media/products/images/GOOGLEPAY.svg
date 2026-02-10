@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-3 {
+        fill: #2da94f;
+      }
+
+      .cls-4 {
+        fill: #fdbd00;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="233.2" y1="168.49" x2="368.97" y2="217.9" gradientTransform="translate(283.24 558.22) rotate(-120)" gradientUnits="userSpaceOnUse">
+      <stop offset=".2" stop-color="#d93025"/>
+      <stop offset=".6" stop-color="#ea4335"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="27.08" y1="184.47" x2="178.32" y2="239.52" gradientUnits="userSpaceOnUse">
+      <stop offset=".2" stop-color="#4285f4"/>
+      <stop offset=".8" stop-color="#1b74e8"/>
+    </linearGradient>
+  </defs>
+  <g id="art_layer" data-name="art layer">
+    <path id="Google_Red" data-name="Google Red" class="cls-1" d="M263.86,134.95h103.02c23.21,0,42.05,18.84,42.05,42.05v53.39c0,16.21-13.16,29.37-29.37,29.37h-182.98v-57.53c0-37.13,30.14-67.27,67.27-67.27Z" transform="translate(625.05 33.82) rotate(120)"/>
+    <path id="Google_Yellow" data-name="Google Yellow" class="cls-4" d="M76.59,177.29h227.58c16.21,0,29.37,13.16,29.37,29.37v53.39c0,23.21-18.84,42.05-42.05,42.05h-147.62c-37.13,0-67.27-30.14-67.27-67.27v-57.53h0Z" transform="translate(-105.05 297.44) rotate(-60)"/>
+    <path id="Google_Green" data-name="Google Green" class="cls-3" d="M301.81,74.2l-35.26-20.35c-40.22-23.22-91.65-9.44-114.87,30.78l-65.4,113.28c-11.61,20.11-4.72,45.83,15.39,57.44l35.26,20.35c20.11,11.61,45.83,4.72,57.44-15.39l78.08-135.25h0c16.22-28.09,52.14-37.71,80.23-21.5"/>
+    <path id="Google_Blue" data-name="Google Blue" class="cls-2" d="M161.83,117.83l-38.91-22.41c-17.35-9.99-39.53-4.06-49.54,13.24l-46.69,80.68c-22.99,39.71-9.35,90.5,30.47,113.43l29.63,17.07,35.93,20.69,15.59,8.97c-27.69-18.54-36.47-55.65-19.55-84.89l12.08-20.87,44.27-76.48c10.01-17.3,4.07-39.43-13.27-49.42Z"/>
+  </g>
+</svg>
